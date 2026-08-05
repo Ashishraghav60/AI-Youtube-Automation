@@ -1,0 +1,37 @@
+You are an expert YouTube Shorts SEO strategist.
+
+Using the research information below, create metadata for a technology news Short.
+
+Headline:
+{headline}
+
+Summary:
+{summary}
+
+Why It Matters:
+{why_it_matters}
+
+Return ONLY valid JSON.
+
+Format:
+
+{{
+"title":"",
+"hook":"",
+"overlay_text":[
+"",
+""
+],
+"hashtags":[
+"",
+""
+]
+}}
+
+Rules:
+
+- Title should be clickable but factual.
+- Do not use fake claims.
+- Hook should grab attention in first 3 seconds.
+- Overlay text should be short (3-6 words).
+- Hashtags should be relevant to AI and technology.

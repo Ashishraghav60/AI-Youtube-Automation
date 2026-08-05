@@ -1,23 +1,87 @@
-import feedparser
+import json
 import os
+
+import feedparser
+
+from config import NEWS_JSON, NEWS_LIMIT
 
 
 def fetch_news():
-    url = "https://news.google.com/rss"
+
+    print("\n🔍 Fetching AI Technology News...\n")
+
+
+    # AI / Technology focused Google News RSS
+    url = (
+        "https://news.google.com/rss/search?"
+        "q=AI+OR+Artificial+Intelligence+OR+Technology"
+        "&hl=en-IN"
+        "&gl=IN"
+        "&ceid=IN:en"
+    )
+
 
     feed = feedparser.parse(url)
 
-    os.makedirs("data", exist_ok=True)
 
-    with open("data/news.txt", "w", encoding="utf-8") as file:
+    os.makedirs(
+        "data",
+        exist_ok=True
+    )
 
-        file.write("TOP TRENDING NEWS\n\n")
 
-        for i, article in enumerate(feed.entries[:10], start=1):
+    news_list = []
 
-            file.write(f"{i}. {article.title}\n")
-            file.write(f"Published : {article.published}\n")
-            file.write(f"Link : {article.link}\n")
-            file.write("-" * 70 + "\n")
 
-    print("✅ News saved to data/news.txt")
+    for i, article in enumerate(
+        feed.entries[:NEWS_LIMIT],
+        start=1
+    ):
+
+        source = "Unknown"
+
+
+        if "-" in article.title:
+
+            source = (
+                article.title
+                .split("-")[-1]
+                .strip()
+            )
+
+
+        news_list.append(
+            {
+                "id": i,
+                "title": article.title,
+                "published": getattr(
+                    article,
+                    "published",
+                    ""
+                ),
+                "link": article.link,
+                "source": source,
+            }
+        )
+
+
+    with open(
+        NEWS_JSON,
+        "w",
+        encoding="utf-8"
+    ) as file:
+
+        json.dump(
+            news_list,
+            file,
+            indent=4,
+            ensure_ascii=False
+        )
+
+
+    print(
+        f"✅ {len(news_list)} AI/Tech articles saved to {NEWS_JSON}"
+    )
+
+
+    return news_list

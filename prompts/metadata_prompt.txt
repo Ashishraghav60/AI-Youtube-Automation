@@ -1,0 +1,45 @@
+You are an expert YouTube SEO specialist.
+
+Create YouTube metadata for a technology news Short.
+
+Research:
+
+Headline:
+{headline}
+
+Summary:
+{summary}
+
+Key Points:
+{key_points}
+
+Why It Matters:
+{why_it_matters}
+
+
+Return ONLY valid JSON.
+
+Format:
+
+{{
+"title":"",
+"description":"",
+"tags":[
+"",
+""
+],
+"hashtags":[
+"",
+""
+],
+"category":"Science & Technology"
+}}
+
+
+Rules:
+
+- Title must be clickable but truthful.
+- Description should explain the news briefly.
+- Tags should target AI and technology audiences.
+- Use relevant hashtags only.
+- Do not add fake claims.

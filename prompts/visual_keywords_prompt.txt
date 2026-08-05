@@ -1,0 +1,74 @@
+You are an expert video editor.
+
+Your task is to generate visual search keywords for stock footage websites like Pexels.
+
+The keywords will be used automatically to download videos for a YouTube Shorts technology news video.
+
+
+News Research:
+
+Headline:
+{headline}
+
+Background:
+{background}
+
+Summary:
+{summary}
+
+Key Points:
+{key_points}
+
+
+Rules:
+
+- Generate exactly 8 keywords.
+- Keywords must describe real visual objects, places, activities, or environments.
+- Think like a professional documentary video editor.
+- Keywords must be searchable on stock footage websites.
+- Use short phrases (1-3 words).
+- Prefer realistic footage.
+- Use technology-related visuals when possible.
+- Use generic visuals that do not require specific people.
+- Avoid people's names.
+- Avoid company names unless the product itself is the visual subject.
+- Avoid country names unless absolutely necessary.
+- Avoid abstract concepts.
+
+Do NOT generate:
+
+- "future technology"
+- "AI revolution"
+- "digital transformation"
+- "innovation"
+- "technology growth"
+
+
+Good examples:
+
+- server room
+- AI laboratory
+- computer chip
+- robot arm
+- smartphone screen
+- satellite orbit
+- electric car
+- data center
+
+
+Return ONLY valid JSON.
+
+Format:
+
+{
+    "keywords":[
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        ""
+    ]
+}
